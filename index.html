@@ -94,8 +94,10 @@
   .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:start}
   .about-grid p{margin:0 0 18px;font-size:1.05rem}
   .about-grid p:first-child{font-family:var(--serif);font-size:1.3rem;line-height:1.55}
+  .about-media{display:grid;gap:28px}
   figure.shot{margin:0}
   figure.shot img{border-radius:16px;width:100%;aspect-ratio:16/10;object-fit:cover}
+  figure.shot.field img{object-position:50% 38%}
   figure.shot figcaption{font-size:.85rem;color:var(--muted);margin-top:10px;font-style:italic;font-family:var(--serif)}
   @media (max-width:820px){ .about-grid{grid-template-columns:1fr} }
 
@@ -224,10 +226,16 @@
         <p data-en="I studied forestry at Islamic Azad University, Chalous Branch (B.Sc. 2004, M.Sc. 2012), in the heart of Iran's Caspian forest region. In 2006 I founded Baloot Boland Mazoo Natural Resources &amp; Agriculture Company and led it until 2023, working across forest inventory and mensuration, sustainable management planning, ecological restoration and reforestation, nursery and seed management, and environmental impact assessment." data-it="Ho studiato scienze forestali all'Islamic Azad University, sede di Chalous (laurea triennale 2004, laurea magistrale 2012), nel cuore della regione forestale caspica dell'Iran. Nel 2006 ho fondato la Baloot Boland Mazoo Natural Resources &amp; Agriculture Company e l'ho guidata fino al 2023, lavorando in inventario e dendrometria forestale, pianificazione della gestione sostenibile, restauro ecologico e riforestazione, gestione di vivai e semi e valutazione di impatto ambientale.">I studied forestry at Islamic Azad University, Chalous Branch (B.Sc. 2004, M.Sc. 2012), in the heart of Iran's Caspian forest region. In 2006 I founded Baloot Boland Mazoo Natural Resources &amp; Agriculture Company and led it until 2023, working across forest inventory and mensuration, sustainable management planning, ecological restoration and reforestation, nursery and seed management, and environmental impact assessment.</p>
         <p data-en="Today I live in Rome, study Italian, and look for forestry and environmental work in Italy and Europe where two decades of field experience — and a habit of building practical tools — can be useful." data-it="Oggi vivo a Roma, studio italiano e cerco un lavoro nel settore forestale e ambientale in Italia e in Europa, dove vent'anni di esperienza sul campo — e l'abitudine di costruire strumenti pratici — possano essere utili.">Today I live in Rome, study Italian, and look for forestry and environmental work in Italy and Europe where two decades of field experience — and a habit of building practical tools — can be useful.</p>
       </div>
-      <figure class="shot">
-        <img src="assets/hyrcanian-forest.jpg" alt="Mist drifting over the green canopy of the Hyrcanian forests in northern Iran" />
-        <figcaption data-en="The Hyrcanian forests of northern Iran — ancient Caspian woodlands that shaped my forestry." data-it="Le foreste ircane del nord dell'Iran — antiche foreste caspiche che hanno formato la mia professione.">The Hyrcanian forests of northern Iran — ancient Caspian woodlands that shaped my forestry.</figcaption>
-      </figure>
+      <div class="about-media">
+        <figure class="shot">
+          <img src="assets/hyrcanian-forest.jpg" alt="Mist drifting over the green canopy of the Hyrcanian forests in northern Iran" />
+          <figcaption data-en="The Hyrcanian forests of northern Iran — ancient Caspian woodlands that shaped my forestry." data-it="Le foreste ircane del nord dell'Iran — antiche foreste caspiche che hanno formato la mia professione.">The Hyrcanian forests of northern Iran — ancient Caspian woodlands that shaped my forestry.</figcaption>
+        </figure>
+        <figure class="shot field">
+          <img src="assets/pooyan-malaysia-forest.jpg" alt="Pooyan Sobhani standing among tall trees in the forests of Malaysia" loading="lazy" />
+          <figcaption data-en="Forests of Malaysia" data-it="Foreste della Malesia">Forests of Malaysia</figcaption>
+        </figure>
+      </div>
     </div>
   </div>
 </section>
