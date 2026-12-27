@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Project Guide — Forest Inventory Forms</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:wght@500;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef2ec; --panel:#ffffff; --ink:#16241b; --muted:#526357; --line:#cfdacf;
+  --green:#17452e; --green2:#1e6b43; --gold:#b8862b; --pale:#e9f1e9;
+  --paper:#ffffff; --paper-ink:#16241b; --paper-muted:#5a6b5e; --paper-line:#aebcae;
+  --shadow:0 18px 45px rgba(18,45,29,.18);
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0d1b12;--panel:#15271b;--ink:#edf4ec;--muted:#b3c3b4;--line:#2c4634;--green:#8fd0a8;--green2:#57b67e;--pale:#1b3323;--shadow:0 18px 45px rgba(0,0,0,.45)}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans",system-ui,sans-serif;line-height:1.55;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:20px 18px 64px}
+.hero{padding:26px 0 8px}
+.eyebrow{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--green2);font-weight:600}
+h1{font-family:"IBM Plex Serif",serif;font-size:clamp(38px,7vw,64px);line-height:1.05;margin:10px 0 14px;font-weight:700}
+.lead{font-size:clamp(17px,2.6vw,21px);color:var(--muted);max-width:760px;margin:0 0 24px}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 8px}
+.btn{display:inline-flex;align-items:center;gap:9px;min-height:48px;padding:12px 20px;border-radius:999px;border:1.5px solid var(--green2);background:var(--green2);color:#fff;font-weight:600;font-size:15.5px;text-decoration:none;cursor:pointer;font-family:inherit}
+.btn.secondary{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn:hover{filter:brightness(1.07)}
+.btn svg{width:18px;height:18px;flex:none}
+section{margin-top:44px}
+h2{font-family:"IBM Plex Serif",serif;font-size:clamp(26px,4.5vw,36px);margin:0 0 10px;line-height:1.15}
+.sub{color:var(--muted);max-width:780px;margin:0 0 22px;font-size:16.5px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px 18px}
+.step .num{width:38px;height:38px;border-radius:50%;background:var(--green2);color:#fff;display:grid;place-items:center;font-weight:700;font-size:17px;margin-bottom:12px}
+.step h3{margin:0 0 7px;font-size:16.5px}
+.step p{margin:0;color:var(--muted);font-size:14.5px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.split .box{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
+.split h3{margin:0 0 10px;font-size:16.5px}
+.split ul{margin:0;padding-left:20px;color:var(--muted);font-size:15px}
+.split li{margin:5px 0}
+.form-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:16px}
+.form-head h2{margin-bottom:4px}
+.form-head p{margin:0;color:var(--muted);max-width:560px}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px}
+.toolbar .btn{min-height:44px;padding:10px 16px;font-size:14.5px}
+.toolbar .btn.ghost{background:transparent;color:var(--muted);border-color:var(--line)}
+/* ---- paper sheet ---- */
+.sheet{position:relative;background:var(--paper);color:var(--paper-ink);border-radius:6px;box-shadow:var(--shadow);overflow:hidden}
+.sheet-inner{position:relative;z-index:1;padding:0 34px 30px}
+.watermark{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.watermark span{position:absolute;left:50%;white-space:nowrap;font-weight:700;font-size:clamp(42px,8.5vw,84px);letter-spacing:.04em;color:rgba(23,69,46,.075);transform:translate(-50%,-50%) rotate(-32deg)}
+.watermark span:nth-child(1){top:34%}
+.watermark span:nth-child(2){top:74%}
+.sheet-top{background:#123c27;color:#fff;margin:0 -34px 24px;padding:22px 34px 20px;border-bottom:5px solid var(--gold);display:flex;justify-content:space-between;gap:18px;align-items:flex-start}
+.sheet-top .org{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.22em;color:#b9d8c2;font-weight:600}
+.sheet-top h3{margin:6px 0 4px;font-size:clamp(21px,4.4vw,30px);letter-spacing:.01em;line-height:1.12;font-weight:700}
+.sheet-top .desc{color:#d7e8db;font-size:14px;margin:0}
+.sheet-top .meta{text-align:right;font-size:12.5px;color:#d7e8db;flex:none;line-height:1.7}
+.sheet-top .meta b{color:#fff;font-family:"IBM Plex Mono",monospace;letter-spacing:.08em;font-size:13.5px}
+.sec{background:var(--pale);border:1px solid var(--paper-line);color:#17452e;font-weight:700;font-size:13px;letter-spacing:.09em;text-transform:uppercase;padding:8px 12px;margin:22px 0 14px}
+@media (prefers-color-scheme:dark){.sec{background:#e9f1e9}}
+.grid{display:grid;gap:14px 16px}
+.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.field label{display:block;font-size:12.5px;font-weight:600;color:#1e6b43;margin-bottom:5px}
+.field label .unit{float:right;color:var(--paper-muted);font-weight:500}
+.field input,.field textarea{width:100%;min-height:40px;border:1px solid var(--paper-line);border-radius:3px;background:rgba(255,255,255,.72);padding:8px 10px;font:inherit;font-size:15.5px;color:var(--paper-ink)}
+.field input:focus,.field textarea:focus,td input:focus,td textarea:focus{outline:2px solid #1e6b43;outline-offset:0;background:#fff}
+.typebox{border:1.5px solid #1e6b43;padding:16px}
+table{width:100%;border-collapse:collapse;background:rgba(255,255,255,.55);table-layout:fixed}
+th{background:#17452e;color:#fff;font-size:13.5px;font-weight:600;padding:10px 8px;text-align:center;border:1px solid #17452e}
+td{border:1px solid var(--paper-line);padding:0;vertical-align:top}
+td.rowhead{background:#eef4ee;color:#17452e;font-weight:700;text-align:center;vertical-align:middle;padding:10px 6px;font-size:14.5px;width:19%}
+td.no{background:#eef4ee;color:#17452e;font-weight:700;text-align:center;vertical-align:middle;width:44px}
+td input,td textarea{width:100%;border:0;background:transparent;padding:9px 10px;font:inherit;font-size:15px;color:var(--paper-ink);resize:vertical;min-height:40px}
+td textarea{min-height:64px;line-height:1.9;background-image:repeating-linear-gradient(transparent,transparent 28px,rgba(30,107,67,.14) 28px,rgba(30,107,67,.14) 29px)}
+.ticks{display:flex;flex-wrap:wrap;gap:8px 18px;border:1px solid var(--paper-line);padding:8px 12px;background:rgba(255,255,255,.72)}
+.tick{display:inline-flex;align-items:center;gap:8px;min-height:36px;background:none;border:0;font:inherit;font-size:14.5px;color:var(--paper-ink);cursor:pointer;padding:4px 2px}
+.tick .box{width:17px;height:17px;border:1.5px solid #1e6b43;border-radius:2px;display:grid;place-items:center;font-size:13px;color:#17452e;font-weight:700;flex:none}
+.tick[aria-pressed="true"] .box{background:#e9f1e9}
+.sheet-foot{margin-top:26px;border-top:2px solid var(--gold);padding-top:12px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.sheet-foot .credit{font-weight:700;color:#17452e;font-size:14.5px}
+.sheet-foot .small{color:var(--paper-muted);font-size:12.5px;width:100%}
+.sheet-foot .code{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--paper-muted)}
+.gloss{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.gloss .box{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.gloss h3{margin:0 0 6px;font-size:16px}
+.gloss p{margin:0;color:var(--muted);font-size:14.5px}
+footer{margin-top:52px;border-top:1px solid var(--line);padding-top:20px;color:var(--muted);font-size:14.5px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer b{color:var(--ink)}
+.toast{position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,20px);background:#123c27;color:#fff;padding:12px 20px;border-radius:16px;font-size:14.5px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:50;width:min(92vw,520px);text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media (max-width:820px){.steps{grid-template-columns:1fr 1fr}.split,.gloss{grid-template-columns:1fr}}
+@media (max-width:620px){
+  .wrap{padding:14px 12px 52px}
+  .sheet-inner{padding:0 16px 22px}
+  .sheet-top{margin:0 -16px 18px;padding:18px 16px 16px}
+  .sheet-top .meta{display:none}
+  .g3{grid-template-columns:1fr 1fr}
+  .g4{grid-template-columns:1fr 1fr}
+  .g2{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  th{font-size:12px;padding:8px 4px}
+  td.rowhead{font-size:12.5px;width:24%}
+  td input,td textarea{padding:8px 6px;font-size:14.5px}
+  .toolbar .btn{flex:1 1 auto;justify-content:center}
+  .typebox{grid-template-columns:104px 1fr!important;padding:12px}
+}
+@media print{
+  .hero,.guide,.form-head .toolbar,footer,.toast{display:none!important}
+  body{background:#fff}.wrap{max-width:none;padding:0}
+  .sheet{box-shadow:none;border-radius:0;page-break-after:always}
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <header class="hero">
+    <div class="eyebrow">Project Guide · Forest Inventory</div>
+    <h1>From paper field forms<br>to digital canopy measurement</h1>
+    <p class="lead">Two classical forestry field forms, translated into professional English and prepared as printable A4 documents — together with the Canopy Cover web tool, which carries the same inventory work onto aerial imagery in the browser.</p>
+    <div class="actions">
+      <a class="btn" href="https://pooyansobhani1981.github.io/canopy.html" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg>
+        Open the Canopy Cover tool
+      </a>
+      <a class="btn secondary" href="#form-ft">Form FT-01 · Forest Type</a>
+      <a class="btn secondary" href="#form-sp">Form SP-01 · Sample Plot</a>
+    </div>
+  </header>
+
+  <section class="guide" aria-labelledby="how">
+    <h2 id="how">How the tool and the forms work together</h2>
+    <p class="sub">The Canopy Cover tool digitises the classical field method. What used to be estimated from a printed aerial photograph and written onto these forms is now delineated on screen, measured instantly, and still verified by the surveyor on the ground.</p>
+    <div class="steps">
+      <div class="step"><div class="num">1</div><h3>Delineate the stand</h3><p>Open the aerial imagery in the browser and draw the exact boundary of the stand or plot with Photoshop-style selection tools — polygon, free lasso or rectangle.</p></div>
+      <div class="step"><div class="num">2</div><h3>Read the measurements</h3><p>The tool returns area, canopy-cover percentage, Küchler density class, UTM coordinates, elevation, slope and aspect for the delineated area.</p></div>
+      <div class="step"><div class="num">3</div><h3>Record on the form</h3><p>Transfer those values onto the Forest Type Identity Card or the Sample Plot Inventory Form, and complete species composition and stand description in the field.</p></div>
+      <div class="step"><div class="num">4</div><h3>Export and compare</h3><p>Save several plots, compare forest types side by side, and export CSV, GeoJSON and KML for QGIS, or a PNG map-and-result image for the report.</p></div>
+    </div>
+    <div class="split">
+      <div class="box">
+        <h3>What the tool measures</h3>
+        <ul>
+          <li>Stand and plot area from the delineated boundary</li>
+          <li>Canopy-cover percentage and Küchler density class</li>
+          <li>UTM coordinates of the plot and its centre</li>
+          <li>Elevation, slope and aspect of the terrain</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>What the surveyor decides</h3>
+        <ul>
+          <li>Species identification, tree and shrub layers</li>
+          <li>Forest type naming from the dominant species</li>
+          <li>Seed-origin and coppice-origin stem counts</li>
+          <li>Silvicultural form and understorey cover type</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FORM 1 ============ -->
+  <section id="form-ft" aria-labelledby="ft-title">
+    <div class="form-head">
+      <div>
+        <h2 id="ft-title">Forest Type Identity Card</h2>
+        <p>One card for each forest type: its physiographic setting, the species present in every height class, and the maximum dimensions recorded.</p>
+      </div>
+      <div class="toolbar">
+        <a class="btn" href="data:application/octet-stream;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA1OTUuMjggODQxLjg5XSAvUmVzb3VyY2VzIDw8IC9Gb250IDw8IC9GMSA0IDAgUiAvRjIgNSAwIFIgPj4gPj4gL0NvbnRlbnRzIDYgMCBSID4+CmVuZG9iago0IDAgb2JqCjw8IC9UeXBlIC9Gb250IC9TdWJ0eXBlIC9UeXBlMSAvQmFzZUZvbnQgL0hlbHZldGljYSAvRW5jb2RpbmcgL1dpbkFuc2lFbmNvZGluZyA+PgplbmRvYmoKNSAwIG9iago8PCAvVHlwZSAvRm9udCAvU3VidHlwZSAvVHlwZTEgL0Jhc2VGb250IC9IZWx2ZXRpY2EtQm9sZCAvRW5jb2RpbmcgL1dpbkFuc2lFbmNvZGluZyA+PgplbmRvYmoKNiAwIG9iago8PCAvTGVuZ3RoIDczNjEgPj4Kc3RyZWFtCnEKMC45IDAuOTMgMC45IHJnCjAuODQ4MCAwLjUyOTkgLTAuNTI5OSAwLjg0ODAgMjk3LjY0IDU3MC45NDQ5OTk5OTk5OTk5IGNtCkJUIC9GMiA0NCBUZiAtMjE1IC0xNCBUZCAoUE9PWUFOIFNPQkhBTkkpIFRqIEVUClEKcQowLjkgMC45MyAwLjkgcmcKMC44NDgwIDAuNTI5OSAtMC41Mjk5IDAuODQ4MCAyOTcuNjQgMjUwLjk0NSBjbQpCVCAvRjIgNDQgVGYgLTIxNSAtMTQgVGQgKFBPT1lBTiBTT0JIQU5JKSBUaiBFVApRCjAuMDkgMC4yNCAwLjE2IHJnCjAgNzQ5Ljg5IDU5NS4yOCA5MiByZSBmCjAuNzggMC41OCAwLjE4IHJnCjAgNzQ0Ljg5IDU5NS4yOCA1IHJlIGYKMC43NSAwLjg1IDAuNzggcmcKQlQgL0YyIDguNSBUZiAxLjYgVGMgNDIuMCA4MDMuOSBUZCAoQkFMT09UIEJPTEFORCBNQVpPTykgVGogRVQKMSAxIDEgcmcKQlQgL0YyIDE5IFRmIDAgVGMgNDIuMCA3NzcuOSBUZCAoRk9SRVNUIFRZUEUgSURFTlRJVFkgQ0FSRCkgVGogRVQKMC44NSAwLjkyIDAuODcgcmcKQlQgL0YxIDkuNSBUZiAwIFRjIDQyLjAgNzYwLjkgVGQgKElkZW50aWZpY2F0aW9uIGFuZCB2ZXJ0aWNhbCBzdHJ1Y3R1cmUgb2YgYSBmb3Jlc3QgdHlwZSkgVGogRVQKMSAxIDEgcmcKQlQgL0YyIDEwIFRmIDAgVGMgNDk3LjMgNzk5LjkgVGQgKEZPUk0gRlQtMDEpIFRqIEVUCjAuODUgMC45MiAwLjg3IHJnCkJUIC9GMSA4LjUgVGYgMCBUYyA0ODcuMCA3ODMuOSBUZCAoRW5nbGlzaCBlZGl0aW9uKSBUaiBFVAowLjg1IDAuOTIgMC44NyByZwpCVCAvRjEgOC41IFRmIDAgVGMgNDQyLjggNzY3LjkgVGQgKEE0ICAtICBwcmludCBzaW5nbGUtc2lkZWQpIFRqIEVUCjEgMSAxIHJnCjQyIDY1My44OSA1MTEuMjggNTggcmUgZgowLjEzIDAuMzggMC4yNSBSRwoxIHcgNDIgNjUzLjg5IDUxMS4yOCA1OCByZSBTCjAuMTMgMC4zOCAwLjI1IHJnCkJUIC9GMiA4LjIgVGYgMCBUYyA1NC4wIDY4My45IFRkIChUeXBlIE5vLikgVGogRVQKMSAxIDEgcmcKNTQgNjY3Ljg5IDEyMCAxNCByZSBmCjAuNjIgMC42OCAwLjY0IFJHCjAuNyB3IDU0IDY2Ny44OSAxMjAgMTQgcmUgUwowLjEzIDAuMzggMC4yNSByZwpCVCAvRjIgOC4yIFRmIDAgVGMgMTkwLjAgNjgzLjkgVGQgKFR5cGUgbmFtZSAgXChmaXJzdCBhbmQgc2Vjb25kIGRvbWluYW50IHNwZWNpZXNcKSkgVGogRVQKMSAxIDEgcmcKMTkwIDY2Ny44OSAzNTEuMjggMTQgcmUgZgowLjYyIDAuNjggMC42NCBSRwowLjcgdyAxOTAgNjY3Ljg5IDM1MS4yOCAxNCByZSBTCjAuOTMgMC45NiAwLjkzIHJnCjQyIDYyNS44OSA1MTEuMjggMjAgcmUgZgowLjYyIDAuNjggMC42NCBSRwowLjcgdyA0MiA2MjUuODkgNTExLjI4IDIwIHJlIFMKMC4wOSAwLjI0IDAuMTYgcmcKQlQgL0YyIDkgVGYgMC44IFRjIDUwLjAgNjMxLjkgVGQgKDEgIC0gIFBIWVNJT0dSQVBISUMgQ0hBUkFDVEVSSVNUSUNTKSBUaiBFVAowLjEzIDAuMzggMC4yNSByZwpCVCAvRjIgOC4yIFRmIDAgVGMgNDIuMCA2MDcuOSBUZCAoRWxldmF0aW9uKSBUaiBFVAowLjQ1IDAuNSAwLjQ3IHJnCkJUIC9GMSA4IFRmIDAgVGMgMTU2LjcgNjA3LjkgVGQgKG0pIFRqIEVUCjEgMSAxIHJnCjQyLjAgNTkxLjg5IDExOC44MiAxNCByZSBmCjAuNjIgMC42OCAwLjY0IFJHCjAuNyB3IDQyLjAgNTkxLjg5IDExOC44MiAxNCByZSBTCjAuMTMgMC4zOCAwLjI1IHJnCkJUIC9GMiA4LjIgVGYgMCBUYyAxNzIuOCA2MDcuOSBUZCAoQXJlYSkgVGogRVQKMC40NSAwLjUgMC40NyByZwpCVCAvRjEgOCBUZiAwIFRjIDI4My4zIDYwNy45IFRkIChoYSkgVGogRVQKMSAxIDEgcmcKMTcyLjgyIDU5MS44OSAxMTguODIgMTQgcmUgZgowLjYyIDAuNjggMC42NCBSRwowLjcgdyAxNzIuODIgNTkxLjg5IDExOC44MiAxNCByZSBTCjAuMTMgMC4zOCAwLjI1IHJnCkJUIC9GMiA4LjIgVGYgMCBUYyAzMDMuNiA2MDcuOSBUZCAoU2xvcGUpIFRqIEVUCjAuNDUgMC41IDAuNDcgcmcKQlQgL0YxIDggVGYgMCBUYyA0MTguMyA2MDcuOSBUZCAoJSkgVGogRVQKMSAxIDEgcmcKMzAzLjY0IDU5MS44OSAxMTguODIgMTQgcmUgZgowLjYyIDAuNjggMC42NCBSRwowLjcgdyAzMDMuNjQgNTkxLjg5IDExOC44MiAxNCByZSBTCjAuMTMgMC4zOCAwLjI1IHJnCkJUIC9GMiA4LjIgVGYgMCBUYyA0MzQuNSA2MDcuOSBUZCAoQXNwZWN0KSBUaiBFVAoxIDEgMSByZwo0MzQuNDYgNTkxLjg5IDExOC44MiAxNCByZSBmCjAuNjIgMC42OCAwLjY0IFJHCjAuNyB3IDQzNC40NiA1OTEuODkgMTE4LjgyIDE0IHJlIFMKMC45MyAwLjk2IDAuOTMgcmcKNDIgNTUzLjg5IDUxMS4yOCAyMCByZSBmCjAuNjIgMC42OCAwLjY0IFJHCjAuNyB3IDQyIDU1My44OSA1MTEuMjggMjAgcmUgUwowLjA5IDAuMjQgMC4xNiByZwpCVCAvRjIgOSBUZiAwLjggVGMgNTAuMCA1NTkuOSBUZCAoMiAgLSAgU1BFQ0lFUyBCWSBIRUlHSFQgQ0xBU1MpIFRqIEVUCjAuMDkgMC4yNCAwLjE2IHJnCjQyIDUyMy44OSAxMTggMjQgcmUgZgowLjA5IDAuMjQgMC4xNiBSRwowLjcgdyA0MiA1MjMuODkgMTE4IDI0IHJlIFMKMSAxIDEgcmcKQlQgL0YyIDkuNSBUZiAwIFRjIDY5LjEgNTMxLjkgVGQgKEhlaWdodCBjbGFzcykgVGogRVQKMC4wOSAwLjI0IDAuMTYgcmcKMTYwIDUyMy44OSAxOTYuNjQgMjQgcmUgZgowLjA5IDAuMjQgMC4xNiBSRwowLjcgdyAxNjAgNTIzLjg5IDE5Ni42NCAyNCByZSBTCjEgMSAxIHJnCkJUIC9GMiA5LjUgVGYgMCBUYyAyMjYuNCA1MzEuOSBUZCAoVHJlZSBzcGVjaWVzKSBUaiBFVAowLjA5IDAuMjQgMC4xNiByZwozNTYuNjQgNTIzLjg5IDE5Ni42NCAyNCByZSBmCjAuMDkgMC4yNCAwLjE2IFJHCjAuNyB3IDM1Ni42NCA1MjMuODkgMTk2LjY0IDI0IHJlIFMKMSAxIDEgcmcKQlQgL0YyIDkuNSBUZiAwIFRjIDQyMC40IDUzMS45IFRkIChTaHJ1YiBzcGVjaWVzKSBUaiBFVAowLjkzIDAuOTYgMC45MyByZwo0MiA0NzEuODkgMTE4IDUyIHJlIGYKMC42MiAwLjY4IDAuNjQgUkcKMC43IHcgNDIgNDcxLjg5IDExOCA1MiByZSBTCjAuMDkgMC4yNCAwLjE2IHJnCkJUIC9GMiA5LjUgVGYgMCBUYyA2Ni40IDQ5NC45IFRkIChMZXNzIHRoYW4gMSBtKSBUaiBFVAowLjYyIDAuNjggMC42NCBSRwowLjcgdyAxNjAgNDcxLjg5IDE5Ni42NCA1MiByZSBTCjAuODggMC45MSAwLjg4IFJHCjAuNSB3IDE2OCA1MDYuODkgbSAzNDguNjQgNTA2Ljg5IGwgUwowLjg4IDAuOTEgMC44OCBSRwowLjUgdyAxNjggNDg5Ljg5IG0gMzQ4LjY0IDQ4OS44OSBsIFMKMC42MiAwLjY4IDAuNjQgUkcKMC43IHcgMzU2LjY0IDQ3MS44OSAxOTYuNjQgNTIgcmUgUwowLjg4IDAuOTEgMC44OCBSRwowLjUgdyAzNjQuNjQgNTA2Ljg5IG0gNTQ1LjI4IDUwNi44OSBsIFMKMC44OCAwLjkxIDAuODggUkcKMC41IHcgMzY0LjY0IDQ4OS44OSBtIDU0NS4yOCA0ODkuODkgbCBTCjAuOTMgMC45NiAwLjkzIHJnCjQyIDQxOS44OSAxMTggNTIgcmUgZgowLjYyIDAuNjggMC42NCBSRwowLjcgdyA0MiA0MTkuODkgMTE4IDUyIHJlIFMKMC4wOSAwLjI0IDAuMTYgcmcKQlQgL0YyIDkuNSBUZiAwIFRjIDgyLjQgNDQyLjkgVGQgKDEgLSAzIG0pIFRqIEVUCjAuNjIgMC42OCAwLjY0IFJHCjAuNyB3IDE2MCA0MTkuODkgMTk2LjY0IDUyIHJlIFMKMC44OCAwLjkxIDAuODggUkcKMC41IHcgMTY4IDQ1NC44OSBtIDM0OC42NCA0NTQuODkgbCBTCjAuODggMC45MSAwLjg4IFJHCjAuNSB3IDE2OCA0MzcuODkgbSAzNDguNjQgNDM3Ljg5IGwgUwowLjYyIDAuNjggMC42NCBSRwowLjcgdyAzNTYuNjQgNDE5Ljg5IDE5Ni42NCA1MiByZSBTCjAuODggMC45MSAwLjg4IFJHCjAuNSB3IDM2NC42NCA0NTQuODkgbSA1NDUuMjggNDU0Ljg5IGwgUwowLjg4IDAuOTEgMC44OCBSRwowLjUgdyAzNjQuNjQgNDM3Ljg5IG0gNTQ1LjI4IDQzNy44OSBsIFMKMC45MyAwLjk2IDAuOTMgcmcKNDIgMzY3Ljg5IDExOCA1MiByZSBmCjAuNjIgMC42OCAwLjY0IFJHCjAuNyB3IDQyIDM2Ny44OSAxMTggNTIgcmUgUwowLjA5IDAuMjQgMC4xNiByZwpCVCAvRjIgOS41IFRmIDAgVGMgODIuNCAzOTAuOSBUZCAoMyAtIDUgbSkgVGogRVQKMC42MiAwLjY4IDAuNjQgUkcKMC43IHcgMTYwIDM2Ny44OSAxOTYuNjQgNTIgcmUgUwowLjg4IDAuOTEgMC44OCBSRwowLjUgdyAxNjggNDAyLjg5IG0gMzQ4LjY0IDQwMi44OSBsIFMKMC44OCAwLjkxIDAuODggUkcKMC41IHcgMTY4IDM4NS44OSBtIDM0OC42NCAzODUuODkgbCBTCjAuNjIgMC42OCAwLjY0IFJHCjAuNyB3IDM1Ni42NCAzNjcuODkgMTk2LjY0IDUyIHJlIFMKMC44OCAwLjkxIDAuODggUkcKMC41IHcgMzY0LjY0IDQwMi44OSBtIDU0NS4yOCA0MDIuODkgbCBTCjAuODggMC45MSAwLjg4IFJHCjAuNSB3IDM2NC42NCAzODUuODkgbSA1NDUuMjggMzg1Ljg5IGwgUwowLjkzIDAuOTYgMC45MyByZwo0MiAzMTUuODkgMTE4IDUyIHJlIGYKMC42MiAwLjY4IDAuNjQgUkcKMC43IHcgNDIgMzE1Ljg5IDExOCA1MiByZSBTCjAuMDkgMC4yNCAwLjE2IHJnCkJUIC9GMiA5LjUgVGYgMCBUYyA3OS43IDMzOC45IFRkICg1IC0gMTAgbSkgVGogRVQKMC42MiAwLjY4IDAuNjQgUkcKMC43IHcgMTYwIDMxNS44OSAxOTYuNjQgNTIgcmUgUwowLjg4IDAuOTEgMC44OCBSRwowLjUgdyAxNjggMzUwLjg5IG0gMzQ4LjY0IDM1MC44OSBsIFMKMC44OCAwLjkxIDAuODggUkcKMC41IHcgMTY4IDMzMy44OSBtIDM0OC42NCAzMzMuODkgbCBTCjAuNjIgMC42OCAwLjY0IFJHCjAuNyB3IDM1Ni42NCAzMTUuODkgMTk2LjY0IDUyIHJlIFMKMC44OCAwLjkxIDAuODggUkcKMC41IHcgMzY0LjY0IDM1MC44OSBtIDU0NS4yOCAzNTAuODkgbCBTCjAuODggMC45MSAwLjg4IFJHCjAuNSB3IDM2NC42NCAzMzMuODkgbSA1NDUuMjggMzMzLjg5IGwgUwowLjkzIDAuOTYgMC45MyByZwo0MiAyNjMuODkgMTE4IDUyIHJlIGYKMC42MiAwLjY4IDAuNjQgUkcKMC43IHcgNDIgMjYzLjg5IDExOCA1MiByZSBTCjAuMDkgMC4yNCAwLjE2IHJnCkJUIC9GMiA5LjUgVGYgMCBUYyA3Ny4xIDI4Ni45IFRkICgxMCAtIDIwIG0pIFRqIEVUCjAuNjIgMC42OCAwLjY0IFJHCjAuNyB3IDE2MCAyNjMuODkgMTk2LjY0IDUyIHJlIFMKMC44OCAwLjkxIDAuODggUkcKMC41IHcgMTY4IDI5OC44OSBtIDM0OC42NCAyOTguODkgbCBTCjAuODggMC45MSAwLjg4IFJHCjAuNSB3IDE2OCAyODEuODkgbSAzNDguNjQgMjgxLjg5IGwgUwowLjYyIDAuNjggMC42NCBSRwowLjcgdyAzNTYuNjQgMjYzLjg5IDE5Ni42NCA1MiByZSBTCjAuODggMC45MSAwLjg4IFJHCjAuNSB3IDM2NC42NCAyOTguODkgbSA1NDUuMjggMjk4Ljg5IGwgUwowLjg4IDAuOTEgMC44OCBSRwowLjUgdyAzNjQuNjQgMjgxLjg5IG0gNTQ1LjI4IDI4MS44OSBsIFMKMC45MyAwLjk2IDAuOTMgcmcKNDIgMjExLjg5IDExOCA1MiByZSBmCjAuNjIgMC42OCAwLjY0IFJHCjAuNyB3IDQyIDIxMS44OSAxMTggNTIgcmUgUwowLjA5IDAuMjQgMC4xNiByZwpCVCAvRjIgOS41IFRmIDAgVGMgNjMuOCAyMzQuOSBUZCAoTW9yZSB0aGFuIDIwIG0pIFRqIEVUCjAuNjIgMC42OCAwLjY0IFJHCjAuNyB3IDE2MCAyMTEuODkgMTk2LjY0IDUyIHJlIFMKMC44OCAwLjkxIDAuODggUkcKMC41IHcgMTY4IDI0Ni44OSBtIDM0OC42NCAyNDYuODkgbCBTCjAuODggMC45MSAwLjg4IFJHCjAuNSB3IDE2OCAyMjkuODkgbSAzNDguNjQgMjI5Ljg5IGwgUwowLjYyIDAuNjggMC42NCBSRwowLjcgdyAzNTYuNjQgMjExLjg5IDE5Ni42NCA1MiByZSBTCjAuODggMC45MSAwLjg4IFJHCjAuNSB3IDM2NC42NCAyNDYuODkgbSA1NDUuMjggMjQ2Ljg5IGwgUwowLjg4IDAuOTEgMC44OCBSRwowLjUgdyAzNjQuNjQgMjI5Ljg5IG0gNTQ1LjI4IDIyOS44OSBsIFMKMC45MyAwLjk2IDAuOTMgcmcKNDIgMTg5Ljg5IDUxMS4yOCAyMCByZSBmCjAuNjIgMC42OCAwLjY0IFJHCjAuNyB3IDQyIDE4OS44OSA1MTEuMjggMjAgcmUgUwowLjA5IDAuMjQgMC4xNiByZwpCVCAvRjIgOSBUZiAwLjggVGMgNTAuMCAxOTUuOSBUZCAoMyAgLSAgTUFYSU1VTSBESU1FTlNJT05TIFJFQ09SREVEIElOIFRIRSBUWVBFKSBUaiBFVAowLjEzIDAuMzggMC4yNSByZwpCVCAvRjIgOC4yIFRmIDAgVGMgNDIuMCAxNzEuOSBUZCAoTWF4aW11bSBkaWFtZXRlcikgVGogRVQKMC40NSAwLjUgMC40NyByZwpCVCAvRjEgOCBUZiAwIFRjIDI4MS4zIDE3MS45IFRkIChjbSkgVGogRVQKMSAxIDEgcmcKNDIgMTU1Ljg5IDI0Ny42NCAxNCByZSBmCjAuNjIgMC42OCAwLjY0IFJHCjAuNyB3IDQyIDE1NS44OSAyNDcuNjQgMTQgcmUgUwowLjEzIDAuMzggMC4yNSByZwpCVCAvRjIgOC4yIFRmIDAgVGMgMzA1LjYgMTcxLjkgVGQgKE1heGltdW0gaGVpZ2h0KSBUaiBFVAowLjQ1IDAuNSAwLjQ3IHJnCkJUIC9GMSA4IFRmIDAgVGMgNTQ5LjEgMTcxLjkgVGQgKG0pIFRqIEVUCjEgMSAxIHJnCjMwNS42NCAxNTUuODkgMjQ3LjY0IDE0IHJlIGYKMC42MiAwLjY4IDAuNjQgUkcKMC43IHcgMzA1LjY0IDE1NS44OSAyNDcuNjQgMTQgcmUgUwowLjEzIDAuMzggMC4yNSByZwpCVCAvRjIgOC4yIFRmIDAgVGMgNDIuMCAxMTkuOSBUZCAoU3VydmV5b3IpIFRqIEVUCjEgMSAxIHJnCjQyIDEwMy44ODk5OTk5OTk5OTk5OSAxNTkuNzYgMTQgcmUgZgowLjYyIDAuNjggMC42NCBSRwowLjcgdyA0MiAxMDMuODg5OTk5OTk5OTk5OTkgMTU5Ljc2IDE0IHJlIFMKMC4xMyAwLjM4IDAuMjUgcmcKQlQgL0YyIDguMiBUZiAwIFRjIDIxNy44IDExOS45IFRkIChEYXRlKSBUaiBFVAoxIDEgMSByZwoyMTcuNzYgMTAzLjg4OTk5OTk5OTk5OTk5IDE1OS43NiAxNCByZSBmCjAuNjIgMC42OCAwLjY0IFJHCjAuNyB3IDIxNy43NiAxMDMuODg5OTk5OTk5OTk5OTkgMTU5Ljc2IDE0IHJlIFMKMC4xMyAwLjM4IDAuMjUgcmcKQlQgL0YyIDguMiBUZiAwIFRjIDM5My41IDExOS45IFRkIChTaWduYXR1cmUpIFRqIEVUCjEgMSAxIHJnCjM5My41MiAxMDMuODg5OTk5OTk5OTk5OTkgMTU5Ljc2IDE0IHJlIGYKMC42MiAwLjY4IDAuNjQgUkcKMC43IHcgMzkzLjUyIDEwMy44ODk5OTk5OTk5OTk5OSAxNTkuNzYgMTQgcmUgUwowLjc4IDAuNTggMC4xOCBSRwoxLjIgdyA0MiA1MiBtIDU1My4yOCA1MiBsIFMKMC4wOSAwLjI0IDAuMTYgcmcKQlQgL0YyIDkgVGYgMCBUYyA0Mi4wIDM4LjAgVGQgKFByZXBhcmVkIGFuZCBjb21waWxlZCBieSBQb295YW4gU29iaGFuaSAgLSAgQmFsb290IEJvbGFuZCBNYXpvbykgVGogRVQKMC40NSAwLjUgMC40NyByZwpCVCAvRjEgOCBUZiAwIFRjIDQ2NS45IDM4LjAgVGQgKEZULTAxICAtICBQYWdlIDEgb2YgMSkgVGogRVQKMC40NSAwLjUgMC40NyByZwpCVCAvRjEgNy44IFRmIDAgVGMgNDIuMCAyNC4wIFRkIChDbGFzc2ljYWwgZm9yZXN0IGludmVudG9yeSBmaWVsZCBmb3JtLCB0cmFuc2xhdGVkIGFuZCBwcmVwYXJlZCBmb3IgcHJvZmVzc2lvbmFsIGZpZWxkIHVzZS4pIFRqIEVUCmVuZHN0cmVhbQplbmRvYmoKeHJlZgowIDcKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAwMDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAowMDAwMDAwMjU3IDAwMDAwIG4gCjAwMDAwMDAzNTQgMDAwMDAgbiAKMDAwMDAwMDQ1NiAwMDAwMCBuIAp0cmFpbGVyCjw8IC9TaXplIDcgL1Jvb3QgMSAwIFIgPj4Kc3RhcnR4cmVmCjc4NjkKJSVFT0Y=" download>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 20h16"/></svg>
+          Download blank PDF (A4)
+        </a>
+        <button class="btn secondary" type="button" data-filled="sheet-ft" data-name="Forest-Type-Identity-Card_filled.html">Download filled copy</button>
+        <button class="btn ghost" type="button" data-clear="sheet-ft">Clear</button>
+      </div>
+    </div>
+
+    <form class="sheet" id="sheet-ft" autocomplete="off">
+      <div class="watermark" aria-hidden="true"><span>POOYAN SOBHANI</span><span>POOYAN SOBHANI</span></div>
+      <div class="sheet-inner">
+        <div class="sheet-top">
+          <div>
+            <div class="org">BALOOT BOLAND MAZOO</div>
+            <h3>FOREST TYPE IDENTITY CARD</h3>
+            <p class="desc">Identification and vertical structure of a forest type</p>
+          </div>
+          <div class="meta"><b>FORM FT-01</b><br>English edition<br>A4 · print single-sided</div>
+        </div>
+
+        <div class="typebox grid" style="grid-template-columns:150px 1fr">
+          <div class="field"><label for="ft-no">Type No.</label><input id="ft-no" name="Type No."></div>
+          <div class="field"><label for="ft-name">Type name (first and second dominant species)</label><input id="ft-name" name="Type name"></div>
+        </div>
+
+        <div class="sec">1 · Physiographic characteristics</div>
+        <div class="grid g4">
+          <div class="field"><label for="ft-elev">Elevation <span class="unit">m</span></label><input id="ft-elev" name="Elevation (m)" inputmode="decimal"></div>
+          <div class="field"><label for="ft-area">Area <span class="unit">ha</span></label><input id="ft-area" name="Area (ha)" inputmode="decimal"></div>
+          <div class="field"><label for="ft-slope">Slope <span class="unit">%</span></label><input id="ft-slope" name="Slope (%)" inputmode="decimal"></div>
+          <div class="field"><label for="ft-aspect">Aspect</label><input id="ft-aspect" name="Aspect"></div>
+        </div>
+
+        <div class="sec">2 · Species by height class</div>
+        <table><colgroup><col style="width:20%"><col style="width:40%"><col style="width:40%"></colgroup>
+          <thead><tr><th>Height class</th><th>Tree species</th><th>Shrub species</th></tr></thead>
+          <tbody id="ft-rows"></tbody>
+        </table>
+
+        <div class="sec">3 · Maximum dimensions recorded in the type</div>
+        <div class="grid g2">
+          <div class="field"><label for="ft-dmax">Maximum diameter <span class="unit">cm</span></label><input id="ft-dmax" name="Maximum diameter (cm)" inputmode="decimal"></div>
+          <div class="field"><label for="ft-hmax">Maximum height <span class="unit">m</span></label><input id="ft-hmax" name="Maximum height (m)" inputmode="decimal"></div>
+        </div>
+
+        <div class="grid g3" style="margin-top:18px">
+          <div class="field"><label for="ft-surveyor">Surveyor</label><input id="ft-surveyor" name="Surveyor"></div>
+          <div class="field"><label for="ft-date">Date</label><input id="ft-date" name="Date" placeholder="YYYY-MM-DD"></div>
+          <div class="field"><label for="ft-sign">Signature</label><input id="ft-sign" name="Signature"></div>
+        </div>
+
+        <div class="sheet-foot">
+          <span class="credit">Prepared and compiled by Pooyan Sobhani · Baloot Boland Mazoo</span>
+          <span class="code">FT-01 · Page 1 of 1</span>
+          <span class="small">Classical forest inventory field form, translated and prepared for professional field use.</span>
+        </div>
+      </div>
+    </form>
+  </section>
+
+  <!-- ============ FORM 2 ============ -->
+  <section id="form-sp" aria-labelledby="sp-title">
+    <div class="form-head">
+      <div>
+        <h2 id="sp-title">Sample Plot Inventory Form</h2>
+        <p>Vegetation mapping on a square sample plot of one hectare (100 m × 100 m): location, species composition by origin, and stand description.</p>
+      </div>
+      <div class="toolbar">
+        <a class="btn" href="data:application/octet-stream;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA1OTUuMjggODQxLjg5XSAvUmVzb3VyY2VzIDw8IC9Gb250IDw8IC9GMSA0IDAgUiAvRjIgNSAwIFIgPj4gPj4gL0NvbnRlbnRzIDYgMCBSID4+CmVuZG9iago0IDAgb2JqCjw8IC9UeXBlIC9Gb250IC9TdWJ0eXBlIC9UeXBlMSAvQmFzZUZvbnQgL0hlbHZldGljYSAvRW5jb2RpbmcgL1dpbkFuc2lFbmNvZGluZyA+PgplbmRvYmoKNSAwIG9iago8PCAvVHlwZSAvRm9udCAvU3VidHlwZSAvVHlwZTEgL0Jhc2VGb250IC9IZWx2ZXRpY2EtQm9sZCAvRW5jb2RpbmcgL1dpbkFuc2lFbmNvZGluZyA+PgplbmRvYmoKNiAwIG9iago8PCAvTGVuZ3RoIDEwNzM5ID4+CnN0cmVhbQpxCjAuOSAwLjkzIDAuOSByZwowLjg0ODAgMC41Mjk5IC0wLjUyOTkgMC44NDgwIDI5Ny42NCA1NzAuOTQ0OTk5OTk5OTk5OSBjbQpCVCAvRjIgNDQgVGYgLTIxNSAtMTQgVGQgKFBPT1lBTiBTT0JIQU5JKSBUaiBFVApRCnEKMC45IDAuOTMgMC45IHJnCjAuODQ4MCAwLjUyOTkgLTAuNTI5OSAwLjg0ODAgMjk3LjY0IDI1MC45NDUgY20KQlQgL0YyIDQ0IFRmIC0yMTUgLTE0IFRkIChQT09ZQU4gU09CSEFOSSkgVGogRVQKUQowLjA5IDAuMjQgMC4xNiByZwowIDc0OS44OSA1OTUuMjggOTIgcmUgZgowLjc4IDAuNTggMC4xOCByZwowIDc0NC44OSA1OTUuMjggNSByZSBmCjAuNzUgMC44NSAwLjc4IHJnCkJUIC9GMiA4LjUgVGYgMS42IFRjIDQyLjAgODAzLjkgVGQgKEJBTE9PVCBCT0xBTkQgTUFaT08pIFRqIEVUCjEgMSAxIHJnCkJUIC9GMiAxOSBUZiAwIFRjIDQyLjAgNzc3LjkgVGQgKFNBTVBMRSBQTE9UIElOVkVOVE9SWSBGT1JNKSBUaiBFVAowLjg1IDAuOTIgMC44NyByZwpCVCAvRjEgOS41IFRmIDAgVGMgNDIuMCA3NjAuOSBUZCAoVmVnZXRhdGlvbiBtYXBwaW5nICAtICBzcXVhcmUgc2FtcGxlIHBsb3QsIDEgaGVjdGFyZSkgVGogRVQKMSAxIDEgcmcKQlQgL0YyIDEwIFRmIDAgVGMgNDk3LjMgNzk5LjkgVGQgKEZPUk0gU1AtMDEpIFRqIEVUCjAuODUgMC45MiAwLjg3IHJnCkJUIC9GMSA4LjUgVGYgMCBUYyA0ODcuMCA3ODMuOSBUZCAoRW5nbGlzaCBlZGl0aW9uKSBUaiBFVAowLjg1IDAuOTIgMC44NyByZwpCVCAvRjEgOC41IFRmIDAgVGMgNDQyLjggNzY3LjkgVGQgKEE0ICAtICBwcmludCBzaW5nbGUtc2lkZWQpIFRqIEVUCjAuOTMgMC45NiAwLjkzIHJnCjQyIDcwOS44OSA1MTEuMjggMjAgcmUgZgowLjYyIDAuNjggMC42NCBSRwowLjcgdyA0MiA3MDkuODkgNTExLjI4IDIwIHJlIFMKMC4wOSAwLjI0IDAuMTYgcmcKQlQgL0YyIDkgVGYgMC44IFRjIDUwLjAgNzE1LjkgVGQgKDEgIC0gIFBMT1QgSURFTlRJRklDQVRJT04gQU5EIExPQ0FUSU9OKSBUaiBFVAowLjEzIDAuMzggMC4yNSByZwpCVCAvRjIgOC4yIFRmIDAgVGMgNDIuMCA2OTMuOSBUZCAoTWFwIE5vLikgVGogRVQKMSAxIDEgcmcKNDIuMCA2NzcuODkgMTYyLjQyNjY2NjY2NjY2NjY1IDE0IHJlIGYKMC42MiAwLjY4IDAuNjQgUkcKMC43IHcgNDIuMCA2NzcuODkgMTYyLjQyNjY2NjY2NjY2NjY1IDE0IHJlIFMKMC4xMyAwLjM4IDAuMjUgcmcKQlQgL0YyIDguMiBUZiAwIFRjIDIxNi40IDY5My45IFRkIChBZXJpYWwgcGhvdG9ncmFwaCBOby4pIFRqIEVUCjEgMSAxIHJnCjIxNi40MjY2NjY2NjY2NjY2NSA2NzcuODkgMTYyLjQyNjY2NjY2NjY2NjY1IDE0IHJlIGYKMC42MiAwLjY4IDAuNjQgUkcKMC43IHcgMjE2LjQyNjY2NjY2NjY2NjY1IDY3Ny44OSAxNjIuNDI2NjY2NjY2NjY2NjUgMTQgcmUgUwowLjEzIDAuMzggMC4yNSByZwpCVCAvRjIgOC4yIFRmIDAgVGMgMzkwLjkgNjkzLjkgVGQgKFRyYW5zZWN0IE5vLikgVGogRVQKMSAxIDEgcmcKMzkwLjg1MzMzMzMzMzMzMzMgNjc3Ljg5IDE2Mi40MjY2NjY2NjY2NjY2NSAxNCByZSBmCjAuNjIgMC42OCAwLjY0IFJHCjAuNyB3IDM5MC44NTMzMzMzMzMzMzMzIDY3Ny44OSAxNjIuNDI2NjY2NjY2NjY2NjUgMTQgcmUgUwowLjEzIDAuMzggMC4yNSByZwpCVCAvRjIgOC4yIFRmIDAgVGMgNDIuMCA2NTMuOSBUZCAoUGxvdCBjZW50cmUgY29vcmRpbmF0ZSBYIFwoRWFzdGluZ1wpKSBUaiBFVAoxIDEgMSByZwo0MiA2MzcuODkgMTYyLjQyNjY2NjY2NjY2NjY1IDE0IHJlIGYKMC42MiAwLjY4IDAuNjQgUkcKMC43IHcgNDIgNjM3Ljg5IDE2Mi40MjY2NjY2NjY2NjY2NSAxNCByZSBTCjAuMTMgMC4zOCAwLjI1IHJnCkJUIC9GMiA4LjIgVGYgMCBUYyAyMTYuNCA2NTMuOSBUZCAoUGxvdCBjZW50cmUgY29vcmRpbmF0ZSBZIFwoTm9ydGhpbmdcKSkgVGogRVQKMSAxIDEgcmcKMjE2LjQyNjY2NjY2NjY2NjY1IDYzNy44OSAxNjIuNDI2NjY2NjY2NjY2NjUgMTQgcmUgZgowLjYyIDAuNjggMC42NCBSRwowLjcgdyAyMTYuNDI2NjY2NjY2NjY2NjUgNjM3Ljg5IDE2Mi40MjY2NjY2NjY2NjY2NSAxNCByZSBTCjAuMTMgMC4zOCAwLjI1IHJnCkJUIC9GMiA4LjIgVGYgMCBUYyAzOTAuOSA2NTMuOSBUZCAoVVRNIHpvbmUgLyBkYXR1bSkgVGogRVQKMSAxIDEgcmcKMzkwLjg1MzMzMzMzMzMzMzMgNjM3Ljg5IDE2Mi40MjY2NjY2NjY2NjY2NSAxNCByZSBmCjAuNjIgMC42OCAwLjY0IFJHCjAuNyB3IDM5MC44NTMzMzMzMzMzMzMzIDYzNy44OSAxNjIuNDI2NjY2NjY2NjY2NjUgMTQgcmUgUwowLjEzIDAuMzggMC4yNSByZwpCVCAvRjIgOC4yIFRmIDAgVGMgNDIuMCA2MTMuOSBUZCAoRWxldmF0aW9uIGEucy5sLikgVGogRVQKMC40NSAwLjUgMC40NyByZwpCVCAvRjEgOCBUZiAwIFRjIDE1Ni43IDYxMy45IFRkIChtKSBUaiBFVAoxIDEgMSByZwo0Mi4wIDU5Ny44OSAxMTguODIgMTQgcmUgZgowLjYyIDAuNjggMC42NCBSRwowLjcgdyA0Mi4wIDU5Ny44OSAxMTguODIgMTQgcmUgUwowLjEzIDAuMzggMC4yNSByZwpCVCAvRjIgOC4yIFRmIDAgVGMgMTcyLjggNjEzLjkgVGQgKFNsb3BlKSBUaiBFVAowLjQ1IDAuNSAwLjQ3IHJnCkJUIC9GMSA4IFRmIDAgVGMgMjg3LjUgNjEzLjkgVGQgKCUpIFRqIEVUCjEgMSAxIHJnCjE3Mi44MiA1OTcuODkgMTE4LjgyIDE0IHJlIGYKMC42MiAwLjY4IDAuNjQgUkcKMC43IHcgMTcyLjgyIDU5Ny44OSAxMTguODIgMTQgcmUgUwowLjEzIDAuMzggMC4yNSByZwpCVCAvRjIgOC4yIFRmIDAgVGMgMzAzLjYgNjEzLjkgVGQgKEFzcGVjdCkgVGogRVQKMSAxIDEgcmcKMzAzLjY0IDU5Ny44OSAxMTguODIgMTQgcmUgZgowLjYyIDAuNjggMC42NCBSRwowLjcgdyAzMDMuNjQgNTk3Ljg5IDExOC44MiAxNCByZSBTCjAuMTMgMC4zOCAwLjI1IHJnCkJUIC9GMiA4LjIgVGYgMCBUYyA0MzQuNSA2MTMuOSBUZCAoUGxvdCBOby4pIFRqIEVUCjEgMSAxIHJnCjQzNC40NiA1OTcuODkgMTE4LjgyIDE0IHJlIGYKMC42MiAwLjY4IDAuNjQgUkcKMC43IHcgNDM0LjQ2IDU5Ny44OSAxMTguODIgMTQgcmUgUwowLjkzIDAuOTYgMC45MyByZwo0MiA1NjUuODkgNTExLjI4IDIwIHJlIGYKMC42MiAwLjY4IDAuNjQgUkcKMC43IHcgNDIgNTY1Ljg5IDUxMS4yOCAyMCByZSBTCjAuMDkgMC4yNCAwLjE2IHJnCkJUIC9GMiA5IFRmIDAuOCBUYyA1MC4wIDU3MS45IFRkICgyICAtICBTUEVDSUVTIENPTVBPU0lUSU9OICBcKG51bWJlciBvZiBzdGVtcyBpbiB0aGUgcGxvdFwpKSBUaiBFVAowLjA5IDAuMjQgMC4xNiByZwo0MiA1MzMuODkgMzQgMjYgcmUgZgowLjA5IDAuMjQgMC4xNiBSRwowLjcgdyA0MiA1MzMuODkgMzQgMjYgcmUgUwoxIDEgMSByZwpCVCAvRjIgOC44IFRmIDAgVGMgNTEuNiA1NDIuOSBUZCAoTm8uKSBUaiBFVAowLjA5IDAuMjQgMC4xNiByZwo3NiA1MzMuODkgMTY5LjI3OTk5OTk5OTk5OTk3IDI2IHJlIGYKMC4wOSAwLjI0IDAuMTYgUkcKMC43IHcgNzYgNTMzLjg5IDE2OS4yNzk5OTk5OTk5OTk5NyAyNiByZSBTCjEgMSAxIHJnCkJUIC9GMiA4LjggVGYgMCBUYyA3OS4zIDU0Mi45IFRkIChTcGVjaWVzIFwoc2NpZW50aWZpYyAvIGxvY2FsIG5hbWVcKSkgVGogRVQKMC4wOSAwLjI0IDAuMTYgcmcKMjQ1LjI3OTk5OTk5OTk5OTk3IDUzMy44OSAxMDggMjYgcmUgZgowLjA5IDAuMjQgMC4xNiBSRwowLjcgdyAyNDUuMjc5OTk5OTk5OTk5OTcgNTMzLjg5IDEwOCAyNiByZSBTCjEgMSAxIHJnCkJUIC9GMiA4LjUgVGYgMCBUYyAyNzMuMSA1NDguOSBUZCAoU2VlZC1vcmlnaW4pIFRqIEVUCjEgMSAxIHJnCkJUIC9GMiA4LjUgVGYgMCBUYyAyOTIuMSA1MzguOSBUZCAoXChuXCkpIFRqIEVUCjAuMDkgMC4yNCAwLjE2IHJnCjM1My4yOCA1MzMuODkgMTA4IDI2IHJlIGYKMC4wOSAwLjI0IDAuMTYgUkcKMC43IHcgMzUzLjI4IDUzMy44OSAxMDggMjYgcmUgUwoxIDEgMSByZwpCVCAvRjIgOC41IFRmIDAgVGMgMzc0LjAgNTQ4LjkgVGQgKENvcHBpY2Utb3JpZ2luKSBUaiBFVAoxIDEgMSByZwpCVCAvRjIgOC41IFRmIDAgVGMgNDAwLjEgNTM4LjkgVGQgKFwoblwpKSBUaiBFVAowLjA5IDAuMjQgMC4xNiByZwo0NjEuMjggNTMzLjg5IDkyIDI2IHJlIGYKMC4wOSAwLjI0IDAuMTYgUkcKMC43IHcgNDYxLjI4IDUzMy44OSA5MiAyNiByZSBTCjEgMSAxIHJnCkJUIC9GMiA4LjggVGYgMCBUYyA0OTAuMCA1NDIuOSBUZCAoUmVtYXJrcykgVGogRVQKMC45MyAwLjk2IDAuOTMgcmcKNDIgNTA4Ljg5IDM0IDI1IHJlIGYKMC42MiAwLjY4IDAuNjQgUkcKMC43IHcgNDIgNTA4Ljg5IDM0IDI1IHJlIFMKMC4wOSAwLjI0IDAuMTYgcmcKQlQgL0YyIDkgVGYgMCBUYyA1Ni41IDUxNi45IFRkICgxKSBUaiBFVAowLjYyIDAuNjggMC42NCBSRwowLjcgdyA3NiA1MDguODkgMTY5LjI3OTk5OTk5OTk5OTk3IDI1IHJlIFMKMC42MiAwLjY4IDAuNjQgUkcKMC43IHcgMjQ1LjI3OTk5OTk5OTk5OTk3IDUwOC44OSAxMDggMjUgcmUgUwowLjYyIDAuNjggMC42NCBSRwowLjcgdyAzNTMuMjggNTA4Ljg5IDEwOCAyNSByZSBTCjAuNjIgMC42OCAwLjY0IFJHCjAuNyB3IDQ2MS4yOCA1MDguODkgOTIgMjUgcmUgUwowLjkzIDAuOTYgMC45MyByZwo0MiA0ODMuODkgMzQgMjUgcmUgZgowLjYyIDAuNjggMC42NCBSRwowLjcgdyA0MiA0ODMuODkgMzQgMjUgcmUgUwowLjA5IDAuMjQgMC4xNiByZwpCVCAvRjIgOSBUZiAwIFRjIDU2LjUgNDkxLjkgVGQgKDIpIFRqIEVUCjAuNjIgMC42OCAwLjY0IFJHCjAuNyB3IDc2IDQ4My44OSAxNjkuMjc5OTk5OTk5OTk5OTcgMjUgcmUgUwowLjYyIDAuNjggMC42NCBSRwowLjcgdyAyNDUuMjc5OTk5OTk5OTk5OTcgNDgzLjg5IDEwOCAyNSByZSBTCjAuNjIgMC42OCAwLjY0IFJHCjAuNyB3IDM1My4yOCA0ODMuODkgMTA4IDI1IHJlIFMKMC42MiAwLjY4IDAuNjQgUkcKMC43IHcgNDYxLjI4IDQ4My44OSA5MiAyNSByZSBTCjAuOTMgMC45NiAwLjkzIHJnCjQyIDQ1OC44OSAzNCAyNSByZSBmCjAuNjIgMC42OCAwLjY0IFJHCjAuNyB3IDQyIDQ1OC44OSAzNCAyNSByZSBTCjAuMDkgMC4yNCAwLjE2IHJnCkJUIC9GMiA5IFRmIDAgVGMgNTYuNSA0NjYuOSBUZCAoMykgVGogRVQKMC42MiAwLjY4IDAuNjQgUkcKMC43IHcgNzYgNDU4Ljg5IDE2OS4yNzk5OTk5OTk5OTk5NyAyNSByZSBTCjAuNjIgMC42OCAwLjY0IFJHCjAuNyB3IDI0NS4yNzk5OTk5OTk5OTk5NyA0NTguODkgMTA4IDI1IHJlIFMKMC42MiAwLjY4IDAuNjQgUkcKMC43IHcgMzUzLjI4IDQ1OC44OSAxMDggMjUgcmUgUwowLjYyIDAuNjggMC42NCBSRwowLjcgdyA0NjEuMjggNDU4Ljg5IDkyIDI1IHJlIFMKMC45MyAwLjk2IDAuOTMgcmcKNDIgNDMzLjg5IDM0IDI1IHJlIGYKMC42MiAwLjY4IDAuNjQgUkcKMC43IHcgNDIgNDMzLjg5IDM0IDI1IHJlIFMKMC4wOSAwLjI0IDAuMTYgcmcKQlQgL0YyIDkgVGYgMCBUYyA1Ni41IDQ0MS45IFRkICg0KSBUaiBFVAowLjYyIDAuNjggMC42NCBSRwowLjcgdyA3NiA0MzMuODkgMTY5LjI3OTk5OTk5OTk5OTk3IDI1IHJlIFMKMC42MiAwLjY4IDAuNjQgUkcKMC43IHcgMjQ1LjI3OTk5OTk5OTk5OTk3IDQzMy44OSAxMDggMjUgcmUgUwowLjYyIDAuNjggMC42NCBSRwowLjcgdyAzNTMuMjggNDMzLjg5IDEwOCAyNSByZSBTCjAuNjIgMC42OCAwLjY0IFJHCjAuNyB3IDQ2MS4yOCA0MzMuODkgOTIgMjUgcmUgUwowLjkzIDAuOTYgMC45MyByZwo0MiA0MDguODkgMzQgMjUgcmUgZgowLjYyIDAuNjggMC42NCBSRwowLjcgdyA0MiA0MDguODkgMzQgMjUgcmUgUwowLjA5IDAuMjQgMC4xNiByZwpCVCAvRjIgOSBUZiAwIFRjIDU2LjUgNDE2LjkgVGQgKDUpIFRqIEVUCjAuNjIgMC42OCAwLjY0IFJHCjAuNyB3IDc2IDQwOC44OSAxNjkuMjc5OTk5OTk5OTk5OTcgMjUgcmUgUwowLjYyIDAuNjggMC42NCBSRwowLjcgdyAyNDUuMjc5OTk5OTk5OTk5OTcgNDA4Ljg5IDEwOCAyNSByZSBTCjAuNjIgMC42OCAwLjY0IFJHCjAuNyB3IDM1My4yOCA0MDguODkgMTA4IDI1IHJlIFMKMC42MiAwLjY4IDAuNjQgUkcKMC43IHcgNDYxLjI4IDQwOC44OSA5MiAyNSByZSBTCjAuOTMgMC45NiAwLjkzIHJnCjQyIDM4My44OSAzNCAyNSByZSBmCjAuNjIgMC42OCAwLjY0IFJHCjAuNyB3IDQyIDM4My44OSAzNCAyNSByZSBTCjAuMDkgMC4yNCAwLjE2IHJnCkJUIC9GMiA5IFRmIDAgVGMgNTYuNSAzOTEuOSBUZCAoNikgVGogRVQKMC42MiAwLjY4IDAuNjQgUkcKMC43IHcgNzYgMzgzLjg5IDE2OS4yNzk5OTk5OTk5OTk5NyAyNSByZSBTCjAuNjIgMC42OCAwLjY0IFJHCjAuNyB3IDI0NS4yNzk5OTk5OTk5OTk5NyAzODMuODkgMTA4IDI1IHJlIFMKMC42MiAwLjY4IDAuNjQgUkcKMC43IHcgMzUzLjI4IDM4My44OSAxMDggMjUgcmUgUwowLjYyIDAuNjggMC42NCBSRwowLjcgdyA0NjEuMjggMzgzLjg5IDkyIDI1IHJlIFMKMC45MyAwLjk2IDAuOTMgcmcKNDIgMzU4Ljg5IDM0IDI1IHJlIGYKMC42MiAwLjY4IDAuNjQgUkcKMC43IHcgNDIgMzU4Ljg5IDM0IDI1IHJlIFMKMC4wOSAwLjI0IDAuMTYgcmcKQlQgL0YyIDkgVGYgMCBUYyA1Ni41IDM2Ni45IFRkICg3KSBUaiBFVAowLjYyIDAuNjggMC42NCBSRwowLjcgdyA3NiAzNTguODkgMTY5LjI3OTk5OTk5OTk5OTk3IDI1IHJlIFMKMC42MiAwLjY4IDAuNjQgUkcKMC43IHcgMjQ1LjI3OTk5OTk5OTk5OTk3IDM1OC44OSAxMDggMjUgcmUgUwowLjYyIDAuNjggMC42NCBSRwowLjcgdyAzNTMuMjggMzU4Ljg5IDEwOCAyNSByZSBTCjAuNjIgMC42OCAwLjY0IFJHCjAuNyB3IDQ2MS4yOCAzNTguODkgOTIgMjUgcmUgUwowLjkzIDAuOTYgMC45MyByZwo0MiAzMzMuODkgMzQgMjUgcmUgZgowLjYyIDAuNjggMC42NCBSRwowLjcgdyA0MiAzMzMuODkgMzQgMjUgcmUgUwowLjA5IDAuMjQgMC4xNiByZwpCVCAvRjIgOSBUZiAwIFRjIDU2LjUgMzQxLjkgVGQgKDgpIFRqIEVUCjAuNjIgMC42OCAwLjY0IFJHCjAuNyB3IDc2IDMzMy44OSAxNjkuMjc5OTk5OTk5OTk5OTcgMjUgcmUgUwowLjYyIDAuNjggMC42NCBSRwowLjcgdyAyNDUuMjc5OTk5OTk5OTk5OTcgMzMzLjg5IDEwOCAyNSByZSBTCjAuNjIgMC42OCAwLjY0IFJHCjAuNyB3IDM1My4yOCAzMzMuODkgMTA4IDI1IHJlIFMKMC42MiAwLjY4IDAuNjQgUkcKMC43IHcgNDYxLjI4IDMzMy44OSA5MiAyNSByZSBTCjAuOTMgMC45NiAwLjkzIHJnCjQyIDMwOC44OSAzNCAyNSByZSBmCjAuNjIgMC42OCAwLjY0IFJHCjAuNyB3IDQyIDMwOC44OSAzNCAyNSByZSBTCjAuMDkgMC4yNCAwLjE2IHJnCkJUIC9GMiA5IFRmIDAgVGMgNTYuNSAzMTYuOSBUZCAoOSkgVGogRVQKMC42MiAwLjY4IDAuNjQgUkcKMC43IHcgNzYgMzA4Ljg5IDE2OS4yNzk5OTk5OTk5OTk5NyAyNSByZSBTCjAuNjIgMC42OCAwLjY0IFJHCjAuNyB3IDI0NS4yNzk5OTk5OTk5OTk5NyAzMDguODkgMTA4IDI1IHJlIFMKMC42MiAwLjY4IDAuNjQgUkcKMC43IHcgMzUzLjI4IDMwOC44OSAxMDggMjUgcmUgUwowLjYyIDAuNjggMC42NCBSRwowLjcgdyA0NjEuMjggMzA4Ljg5IDkyIDI1IHJlIFMKMC45MyAwLjk2IDAuOTMgcmcKNDIgMjgzLjg5IDM0IDI1IHJlIGYKMC42MiAwLjY4IDAuNjQgUkcKMC43IHcgNDIgMjgzLjg5IDM0IDI1IHJlIFMKMC4wOSAwLjI0IDAuMTYgcmcKQlQgL0YyIDkgVGYgMCBUYyA1NC4wIDI5MS45IFRkICgxMCkgVGogRVQKMC42MiAwLjY4IDAuNjQgUkcKMC43IHcgNzYgMjgzLjg5IDE2OS4yNzk5OTk5OTk5OTk5NyAyNSByZSBTCjAuNjIgMC42OCAwLjY0IFJHCjAuNyB3IDI0NS4yNzk5OTk5OTk5OTk5NyAyODMuODkgMTA4IDI1IHJlIFMKMC42MiAwLjY4IDAuNjQgUkcKMC43IHcgMzUzLjI4IDI4My44OSAxMDggMjUgcmUgUwowLjYyIDAuNjggMC42NCBSRwowLjcgdyA0NjEuMjggMjgzLjg5IDkyIDI1IHJlIFMKMC45MyAwLjk2IDAuOTMgcmcKNDIgMjYzLjg5IDUxMS4yOCAyMCByZSBmCjAuNjIgMC42OCAwLjY0IFJHCjAuNyB3IDQyIDI2My44OSA1MTEuMjggMjAgcmUgUwowLjA5IDAuMjQgMC4xNiByZwpCVCAvRjIgOSBUZiAwLjggVGMgNTAuMCAyNjkuOSBUZCAoMyAgLSAgU1RBTkQgREVTQ1JJUFRJT04pIFRqIEVUCjAuMTMgMC4zOCAwLjI1IHJnCkJUIC9GMiA4LjIgVGYgMCBUYyA0Mi4wIDI0Ny45IFRkIChVbmRlcnN0b3JleSBjb3ZlciB0eXBlKSBUaiBFVAoxIDEgMSByZwo0MiAyMzEuODkgMjQ3LjY0IDE0IHJlIGYKMC42MiAwLjY4IDAuNjQgUkcKMC43IHcgNDIgMjMxLjg5IDI0Ny42NCAxNCByZSBTCjAuMTMgMC4zOCAwLjI1IHJnCkJUIC9GMiA4LjIgVGYgMCBUYyAzMDUuNiAyNDcuOSBUZCAoRGVncmVlIG9mIG1peHR1cmUgIFwocHVyZSAvIG1peGVkXCkpIFRqIEVUCjEgMSAxIHJnCjMwNS42NCAyMzEuODkgMjQ3LjY0IDE0IHJlIGYKMC42MiAwLjY4IDAuNjQgUkcKMC43IHcgMzA1LjY0IDIzMS44OSAyNDcuNjQgMTQgcmUgUwowLjEzIDAuMzggMC4yNSByZwpCVCAvRjIgOC4yIFRmIDAgVGMgNDIuMCAyMDcuOSBUZCAoRm9yZXN0IHR5cGUgLSBmaXJzdCBkb21pbmFudCBzcGVjaWVzKSBUaiBFVAoxIDEgMSByZwo0MiAxOTEuODkgMjQ3LjY0IDE0IHJlIGYKMC42MiAwLjY4IDAuNjQgUkcKMC43IHcgNDIgMTkxLjg5IDI0Ny42NCAxNCByZSBTCjAuMTMgMC4zOCAwLjI1IHJnCkJUIC9GMiA4LjIgVGYgMCBUYyAzMDUuNiAyMDcuOSBUZCAoRm9yZXN0IHR5cGUgLSBzZWNvbmQgZG9taW5hbnQgc3BlY2llcykgVGogRVQKMSAxIDEgcmcKMzA1LjY0IDE5MS44OSAyNDcuNjQgMTQgcmUgZgowLjYyIDAuNjggMC42NCBSRwowLjcgdyAzMDUuNjQgMTkxLjg5IDI0Ny42NCAxNCByZSBTCjAuMTMgMC4zOCAwLjI1IHJnCkJUIC9GMiA4LjIgVGYgMCBUYyA0Mi4wIDE2Ny45IFRkIChTaWx2aWN1bHR1cmFsIGZvcm0gIFwodGljayBvbmVcKSkgVGogRVQKMSAxIDEgcmcKNDIgMTUxLjg5IDUxMS4yOCAxNCByZSBmCjAuNjIgMC42OCAwLjY0IFJHCjAuNyB3IDQyIDE1MS44OSA1MTEuMjggMTQgcmUgUwowLjEzIDAuMzggMC4yNSBSRwowLjggdyA1NiAxNTUuODkgNyA3IHJlIFMKMC4xMiAwLjE2IDAuMTMgcmcKQlQgL0YxIDguNCBUZiAwIFRjIDY3LjAgMTU1LjkgVGQgKEhpZ2ggZm9yZXN0KSBUaiBFVAowLjEzIDAuMzggMC4yNSBSRwowLjggdyAxNDMuNiAxNTUuODkgNyA3IHJlIFMKMC4xMiAwLjE2IDAuMTMgcmcKQlQgL0YxIDguNCBUZiAwIFRjIDE1NC42IDE1NS45IFRkIChDb3BwaWNlKSBUaiBFVAowLjEzIDAuMzggMC4yNSBSRwowLjggdyAyMTIuNzk5OTk5OTk5OTk5OTggMTU1Ljg5IDcgNyByZSBTCjAuMTIgMC4xNiAwLjEzIHJnCkJUIC9GMSA4LjQgVGYgMCBUYyAyMjMuOCAxNTUuOSBUZCAoQ29wcGljZSB3aXRoIHN0YW5kYXJkcykgVGogRVQKMC4xMyAwLjM4IDAuMjUgUkcKMC44IHcgMzUxLjAgMTU1Ljg5IDcgNyByZSBTCjAuMTIgMC4xNiAwLjEzIHJnCkJUIC9GMSA4LjQgVGYgMCBUYyAzNjIuMCAxNTUuOSBUZCAoU2VsZWN0aW9uKSBUaiBFVAowLjEzIDAuMzggMC4yNSByZwpCVCAvRjIgOC4yIFRmIDAgVGMgNDIuMCAxMjcuOSBUZCAoTWVhbiBjYW5vcHkgY292ZXIpIFRqIEVUCjAuNDUgMC41IDAuNDcgcmcKQlQgL0YxIDggVGYgMCBUYyAyODUuNSAxMjcuOSBUZCAoJSkgVGogRVQKMSAxIDEgcmcKNDIgMTExLjg4OTk5OTk5OTk5OTk5IDI0Ny42NCAxNCByZSBmCjAuNjIgMC42OCAwLjY0IFJHCjAuNyB3IDQyIDExMS44ODk5OTk5OTk5OTk5OSAyNDcuNjQgMTQgcmUgUwowLjEzIDAuMzggMC4yNSByZwpCVCAvRjIgOC4yIFRmIDAgVGMgMzA1LjYgMTI3LjkgVGQgKE5vdGVzKSBUaiBFVAoxIDEgMSByZwozMDUuNjQgMTExLjg4OTk5OTk5OTk5OTk5IDI0Ny42NCAxNCByZSBmCjAuNjIgMC42OCAwLjY0IFJHCjAuNyB3IDMwNS42NCAxMTEuODg5OTk5OTk5OTk5OTkgMjQ3LjY0IDE0IHJlIFMKMC4xMyAwLjM4IDAuMjUgcmcKQlQgL0YyIDguMiBUZiAwIFRjIDQyLjAgNzkuOSBUZCAoU3VydmV5b3IpIFRqIEVUCjEgMSAxIHJnCjQyIDYzLjg4OTk5OTk5OTk5OTk4NiAxNTkuNzYgMTQgcmUgZgowLjYyIDAuNjggMC42NCBSRwowLjcgdyA0MiA2My44ODk5OTk5OTk5OTk5ODYgMTU5Ljc2IDE0IHJlIFMKMC4xMyAwLjM4IDAuMjUgcmcKQlQgL0YyIDguMiBUZiAwIFRjIDIxNy44IDc5LjkgVGQgKERhdGUpIFRqIEVUCjEgMSAxIHJnCjIxNy43NiA2My44ODk5OTk5OTk5OTk5ODYgMTU5Ljc2IDE0IHJlIGYKMC42MiAwLjY4IDAuNjQgUkcKMC43IHcgMjE3Ljc2IDYzLjg4OTk5OTk5OTk5OTk4NiAxNTkuNzYgMTQgcmUgUwowLjEzIDAuMzggMC4yNSByZwpCVCAvRjIgOC4yIFRmIDAgVGMgMzkzLjUgNzkuOSBUZCAoU2lnbmF0dXJlKSBUaiBFVAoxIDEgMSByZwozOTMuNTIgNjMuODg5OTk5OTk5OTk5OTg2IDE1OS43NiAxNCByZSBmCjAuNjIgMC42OCAwLjY0IFJHCjAuNyB3IDM5My41MiA2My44ODk5OTk5OTk5OTk5ODYgMTU5Ljc2IDE0IHJlIFMKMC43OCAwLjU4IDAuMTggUkcKMS4yIHcgNDIgNTIgbSA1NTMuMjggNTIgbCBTCjAuMDkgMC4yNCAwLjE2IHJnCkJUIC9GMiA5IFRmIDAgVGMgNDIuMCAzOC4wIFRkIChQcmVwYXJlZCBhbmQgY29tcGlsZWQgYnkgUG9veWFuIFNvYmhhbmkgIC0gIEJhbG9vdCBCb2xhbmQgTWF6b28pIFRqIEVUCjAuNDUgMC41IDAuNDcgcmcKQlQgL0YxIDggVGYgMCBUYyA0NjUuOSAzOC4wIFRkIChTUC0wMSAgLSAgUGFnZSAxIG9mIDEpIFRqIEVUCjAuNDUgMC41IDAuNDcgcmcKQlQgL0YxIDcuOCBUZiAwIFRjIDQyLjAgMjQuMCBUZCAoQ2xhc3NpY2FsIGZvcmVzdCBpbnZlbnRvcnkgZmllbGQgZm9ybSwgdHJhbnNsYXRlZCBhbmQgcHJlcGFyZWQgZm9yIHByb2Zlc3Npb25hbCBmaWVsZCB1c2UuKSBUaiBFVAplbmRzdHJlYW0KZW5kb2JqCnhyZWYKMCA3CjAwMDAwMDAwMDAgNjU1MzUgZiAKMDAwMDAwMDAwOSAwMDAwMCBuIAowMDAwMDAwMDU4IDAwMDAwIG4gCjAwMDAwMDAxMTUgMDAwMDAgbiAKMDAwMDAwMDI1NyAwMDAwMCBuIAowMDAwMDAwMzU0IDAwMDAwIG4gCjAwMDAwMDA0NTYgMDAwMDAgbiAKdHJhaWxlcgo8PCAvU2l6ZSA3IC9Sb290IDEgMCBSID4+CnN0YXJ0eHJlZgoxMTI0OAolJUVPRg==" download>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 20h16"/></svg>
+          Download blank PDF (A4)
+        </a>
+        <button class="btn secondary" type="button" data-filled="sheet-sp" data-name="Sample-Plot-Inventory-1ha_filled.html">Download filled copy</button>
+        <button class="btn ghost" type="button" data-clear="sheet-sp">Clear</button>
+      </div>
+    </div>
+
+    <form class="sheet" id="sheet-sp" autocomplete="off">
+      <div class="watermark" aria-hidden="true"><span>POOYAN SOBHANI</span><span>POOYAN SOBHANI</span></div>
+      <div class="sheet-inner">
+        <div class="sheet-top">
+          <div>
+            <div class="org">BALOOT BOLAND MAZOO</div>
+            <h3>SAMPLE PLOT INVENTORY FORM</h3>
+            <p class="desc">Vegetation mapping · square sample plot, 1 hectare</p>
+          </div>
+          <div class="meta"><b>FORM SP-01</b><br>English edition<br>A4 · print single-sided</div>
+        </div>
+
+        <div class="sec" style="margin-top:0">1 · Plot identification and location</div>
+        <div class="grid g3">
+          <div class="field"><label for="sp-map">Map No.</label><input id="sp-map" name="Map No."></div>
+          <div class="field"><label for="sp-photo">Aerial photograph No.</label><input id="sp-photo" name="Aerial photograph No."></div>
+          <div class="field"><label for="sp-transect">Transect No.</label><input id="sp-transect" name="Transect No."></div>
+        </div>
+        <div class="grid g3" style="margin-top:14px">
+          <div class="field"><label for="sp-x">Plot centre coordinate X (Easting)</label><input id="sp-x" name="Plot centre X" inputmode="decimal"></div>
+          <div class="field"><label for="sp-y">Plot centre coordinate Y (Northing)</label><input id="sp-y" name="Plot centre Y" inputmode="decimal"></div>
+          <div class="field"><label for="sp-utm">UTM zone / datum</label><input id="sp-utm" name="UTM zone / datum" placeholder="e.g. 33N · WGS84"></div>
+        </div>
+        <div class="grid g4" style="margin-top:14px">
+          <div class="field"><label for="sp-elev">Elevation a.s.l. <span class="unit">m</span></label><input id="sp-elev" name="Elevation (m)" inputmode="decimal"></div>
+          <div class="field"><label for="sp-slope">Slope <span class="unit">%</span></label><input id="sp-slope" name="Slope (%)" inputmode="decimal"></div>
+          <div class="field"><label for="sp-aspect">Aspect</label><input id="sp-aspect" name="Aspect"></div>
+          <div class="field"><label for="sp-plot">Plot No.</label><input id="sp-plot" name="Plot No."></div>
+        </div>
+
+        <div class="sec">2 · Species composition (number of stems in the plot)</div>
+        <table><colgroup><col style="width:8%"><col style="width:38%"><col style="width:17%"><col style="width:17%"><col style="width:20%"></colgroup>
+          <thead><tr><th>No.</th><th>Species (scientific / local name)</th><th>Seed-origin (n)</th><th>Coppice-origin (n)</th><th>Remarks</th></tr></thead>
+          <tbody id="sp-rows"></tbody>
+        </table>
+
+        <div class="sec">3 · Stand description</div>
+        <div class="grid g2">
+          <div class="field"><label for="sp-under">Understorey cover type</label><input id="sp-under" name="Understorey cover type"></div>
+          <div class="field"><label for="sp-mix">Degree of mixture (pure / mixed)</label><input id="sp-mix" name="Degree of mixture"></div>
+          <div class="field"><label for="sp-dom1">Forest type — first dominant species</label><input id="sp-dom1" name="First dominant species"></div>
+          <div class="field"><label for="sp-dom2">Forest type — second dominant species</label><input id="sp-dom2" name="Second dominant species"></div>
+        </div>
+        <div class="field" style="margin-top:14px">
+          <label>Silvicultural form (tick one)</label>
+          <div class="ticks" id="sp-silvi" role="group" aria-label="Silvicultural form">
+            <button type="button" class="tick" aria-pressed="false" data-value="High forest"><span class="box"></span>High forest</button>
+            <button type="button" class="tick" aria-pressed="false" data-value="Coppice"><span class="box"></span>Coppice</button>
+            <button type="button" class="tick" aria-pressed="false" data-value="Coppice with standards"><span class="box"></span>Coppice with standards</button>
+            <button type="button" class="tick" aria-pressed="false" data-value="Selection"><span class="box"></span>Selection</button>
+          </div>
+        </div>
+        <div class="grid g2" style="margin-top:14px">
+          <div class="field"><label for="sp-canopy">Mean canopy cover <span class="unit">%</span></label><input id="sp-canopy" name="Mean canopy cover (%)" inputmode="decimal"></div>
+          <div class="field"><label for="sp-notes">Notes</label><input id="sp-notes" name="Notes"></div>
+        </div>
+
+        <div class="grid g3" style="margin-top:18px">
+          <div class="field"><label for="sp-surveyor">Surveyor</label><input id="sp-surveyor" name="Surveyor"></div>
+          <div class="field"><label for="sp-date">Date</label><input id="sp-date" name="Date" placeholder="YYYY-MM-DD"></div>
+          <div class="field"><label for="sp-sign">Signature</label><input id="sp-sign" name="Signature"></div>
+        </div>
+
+        <div class="sheet-foot">
+          <span class="credit">Prepared and compiled by Pooyan Sobhani · Baloot Boland Mazoo</span>
+          <span class="code">SP-01 · Page 1 of 1</span>
+          <span class="small">Classical forest inventory field form, translated and prepared for professional field use.</span>
+        </div>
+      </div>
+    </form>
+  </section>
+
+  <section aria-labelledby="notes">
+    <h2 id="notes">Field notes</h2>
+    <p class="sub">The terms as they are used on these forms.</p>
+    <div class="gloss">
+      <div class="box"><h3>Seed-origin and coppice-origin</h3><p>A seed-origin stem grew from seed; a coppice-origin stem sprouted from a cut stump or root. Counting them separately shows how the stand regenerates.</p></div>
+      <div class="box"><h3>Forest type</h3><p>The type is named from its first and second dominant species — the species that characterise the stand and give the type its identity.</p></div>
+      <div class="box"><h3>Silvicultural form</h3><p>The management system of the stand: high forest from seed, coppice from stump sprouts, coppice with standards, or selection forest of mixed ages.</p></div>
+      <div class="box"><h3>Mean canopy cover</h3><p>The share of the plot covered by tree crowns, in percent. On the Canopy Cover tool this is the canopy-cover percentage of the delineated plot, with its Küchler density class.</p></div>
+      <div class="box"><h3>Aspect</h3><p>The compass direction the slope faces — north, north-east, east and so on. Together with elevation and slope it describes the physiographic setting of the type.</p></div>
+      <div class="box"><h3>Height classes</h3><p>Recording tree and shrub species in each height class, from under 1 m to over 20 m, describes the vertical structure of the forest type at a glance.</p></div>
+    </div>
+  </section>
+
+  <footer>
+    <span><b>Prepared and compiled by Pooyan Sobhani</b> · Baloot Boland Mazoo</span>
+    <span>Forms FT-01 and SP-01 · English edition</span>
+  </footer>
+</main>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+  // Build the height-class rows of Form FT-01
+  var classes = ["Less than 1 m","1 – 3 m","3 – 5 m","5 – 10 m","10 – 20 m","More than 20 m"];
+  var ft = document.getElementById("ft-rows");
+  classes.forEach(function(c){
+    var tr = document.createElement("tr");
+    tr.innerHTML = '<td class="rowhead">'+c+'</td>'+
+      '<td><textarea name="Tree species, '+c+'" aria-label="Tree species, '+c+'" rows="2"></textarea></td>'+
+      '<td><textarea name="Shrub species, '+c+'" aria-label="Shrub species, '+c+'" rows="2"></textarea></td>';
+    ft.appendChild(tr);
+  });
+  // Build the species rows of Form SP-01
+  var sp = document.getElementById("sp-rows");
+  for (var i=1;i<=10;i++){
+    var tr2 = document.createElement("tr");
+    tr2.innerHTML = '<td class="no">'+i+'</td>'+
+      '<td><input name="Species '+i+'" aria-label="Species '+i+'"></td>'+
+      '<td><input name="Seed-origin '+i+'" aria-label="Seed-origin count, species '+i+'" inputmode="numeric"></td>'+
+      '<td><input name="Coppice-origin '+i+'" aria-label="Coppice-origin count, species '+i+'" inputmode="numeric"></td>'+
+      '<td><input name="Remarks '+i+'" aria-label="Remarks, species '+i+'"></td>';
+    sp.appendChild(tr2);
+  }
+  // Silvicultural form ticks: single choice
+  var ticks = document.querySelectorAll("#sp-silvi .tick");
+  ticks.forEach(function(t){
+    t.addEventListener("click", function(){
+      var was = t.getAttribute("aria-pressed")==="true";
+      ticks.forEach(function(o){ o.setAttribute("aria-pressed","false"); o.querySelector(".box").textContent=""; });
+      if(!was){ t.setAttribute("aria-pressed","true"); t.querySelector(".box").textContent="✓"; }
+    });
+  });
+  var toast = document.getElementById("toast"), toastTimer;
+  function showToast(msg){
+    toast.textContent = msg; toast.classList.add("show");
+    clearTimeout(toastTimer); toastTimer = setTimeout(function(){ toast.classList.remove("show"); }, 3400);
+  }
+  // Clear buttons
+  document.querySelectorAll("[data-clear]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var form = document.getElementById(btn.getAttribute("data-clear"));
+      form.reset();
+      form.querySelectorAll(".tick").forEach(function(o){ o.setAttribute("aria-pressed","false"); o.querySelector(".box").textContent=""; });
+      showToast("Form cleared.");
+    });
+  });
+  // Filled-copy download: a printable A4 HTML file with the entered values
+  var PRINT_CSS = [
+    "body{font-family:Georgia,'Times New Roman',serif;color:#16241b;margin:0;padding:28px;background:#fff}",
+    ".sheet{position:relative;max-width:820px;margin:0 auto}",
+    ".watermark{position:absolute;inset:0;overflow:hidden;pointer-events:none}",
+    ".watermark span{position:absolute;left:50%;white-space:nowrap;font-weight:700;font-size:72px;color:rgba(23,69,46,.08);transform:translate(-50%,-50%) rotate(-32deg)}",
+    ".watermark span:nth-child(1){top:34%}.watermark span:nth-child(2){top:74%}",
+    ".sheet-inner{position:relative}",
+    ".sheet-top{background:#123c27;color:#fff;padding:20px 26px;border-bottom:5px solid #b8862b;display:flex;justify-content:space-between}",
+    ".org{font-size:11px;letter-spacing:.22em;color:#b9d8c2}.sheet-top h3{margin:6px 0 4px;font-size:26px}",
+    ".desc{color:#d7e8db;margin:0}.meta{text-align:right;font-size:12px;color:#d7e8db}.meta b{color:#fff}",
+    ".sec{background:#e9f1e9;border:1px solid #aebcae;color:#17452e;font-weight:700;font-size:12px;letter-spacing:.09em;text-transform:uppercase;padding:7px 11px;margin:20px 0 12px}",
+    ".grid{display:grid;gap:12px 16px}.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}",
+    ".typebox{border:1.5px solid #1e6b43;padding:14px;margin-top:18px}",
+    ".field label{display:block;font-size:12px;font-weight:700;color:#1e6b43;margin-bottom:4px}.field label .unit{float:right;color:#5a6b5e}",
+    ".val{border:1px solid #aebcae;min-height:22px;padding:7px 9px;font-size:15px;white-space:pre-wrap}",
+    "table{width:100%;border-collapse:collapse}th{background:#17452e;color:#fff;padding:9px 6px;font-size:13px;border:1px solid #17452e}",
+    "td{border:1px solid #aebcae;padding:8px 9px;font-size:14.5px;vertical-align:top;white-space:pre-wrap}",
+    "td.rowhead{background:#eef4ee;color:#17452e;font-weight:700;text-align:center;width:19%}td.no{background:#eef4ee;color:#17452e;font-weight:700;text-align:center;width:40px}",
+    ".ticks{border:1px solid #aebcae;padding:10px 12px}.tick{display:inline-block;margin-right:22px;font-size:14.5px}",
+    ".tick .box{display:inline-block;width:14px;height:14px;border:1.5px solid #1e6b43;text-align:center;line-height:14px;margin-right:6px;font-size:12px}",
+    ".sheet-foot{margin-top:24px;border-top:2px solid #b8862b;padding-top:10px;display:flex;justify-content:space-between;flex-wrap:wrap}",
+    ".credit{font-weight:700;color:#17452e}.code{font-size:12px;color:#5a6b5e}.small{font-size:12px;color:#5a6b5e;width:100%}",
+    "@media print{body{padding:0}}"
+  ].join("\n");
+  function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+  document.querySelectorAll("[data-filled]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var form = document.getElementById(btn.getAttribute("data-filled"));
+      var clone = form.cloneNode(true);
+      // live values -> static boxes
+      var live = form.querySelectorAll("input, textarea");
+      var cloned = clone.querySelectorAll("input, textarea");
+      cloned.forEach(function(el, idx){
+        var div = document.createElement(el.tagName==="TEXTAREA" ? "div" : "div");
+        div.className = "val";
+        if (el.closest("td")) { div.style.border = "0"; div.style.padding = "0"; div.style.minHeight = "20px"; }
+        div.textContent = live[idx].value || " ";
+        el.replaceWith(div);
+      });
+      clone.querySelectorAll(".tick").forEach(function(t){
+        var s = document.createElement("span"); s.className = "tick";
+        s.innerHTML = '<span class="box">'+(t.getAttribute("aria-pressed")==="true" ? "✓" : "")+'</span>'+esc(t.getAttribute("data-value"));
+        t.replaceWith(s);
+      });
+      var title = form.querySelector(".sheet-top h3").textContent;
+      var html = "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\">"+
+        "<title>"+esc(title)+" — Pooyan Sobhani</title><style>"+PRINT_CSS+"</style></head><body>"+
+        clone.outerHTML+"</body></html>";
+      var blob = new Blob([html], {type:"text/html"});
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = btn.getAttribute("data-name");
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
+      showToast("Filled form downloaded — open it and print or save as PDF.");
+    });
+  });
+})();
+</script>
+</body>
+</html>
