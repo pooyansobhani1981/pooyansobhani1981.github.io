@@ -1,5 +1,7 @@
 name: Publish art
-on: workflow_dispatch
+on:
+  push:
+    branches: [new-art-website]
 permissions:
   contents: write
 jobs:
@@ -10,6 +12,7 @@ jobs:
         with:
           ref: new-art-website
       - run: |
+          if [ ! -f art-soas-exact-preview.html ]; then exit 0; fi
           mv -f art-soas-exact-preview.html art.html
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
